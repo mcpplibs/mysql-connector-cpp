@@ -261,6 +261,9 @@ def cmd_configure(a):
             if not target or target.group(1) not in TARGETS:
                 continue
             path = os.path.realpath(entry["file"])
+            # Windows also lists resource files (protobuf's version.rc).
+            if not path.lower().endswith((".c", ".cc", ".cpp")):
+                continue
             for root, prefix in sorted(roots.items(), key=lambda r: -len(r[0])):
                 if path.startswith(root + os.sep):
                     rel = prefix + os.path.relpath(path, root).replace(os.sep, "/")
