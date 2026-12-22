@@ -33,6 +33,10 @@ compiled with `-Dprotobuf=mysqlx_protobuf`, so a program can link the index's
 
 - `common/session.cc`: `get_compression_algorithm` is `static`, so it does not collide
   with `libmysqlclient`'s.
+- `cdk/foundation/connection_openssl.cc`: the `#pragma comment(lib, ...)` lines naming
+  `libssl` and `libcrypto` are removed. The index's OpenSSL is compiled into the program's
+  dependency graph and has no library file of either name, so Windows links failed on
+  them.
 
 ## Tests
 

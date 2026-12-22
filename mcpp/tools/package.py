@@ -167,6 +167,24 @@ def source_patches(src):
     replace_once(os.path.join(src, "common/session.cc"), signature, "static " + signature)
 
 
+def package_patches(tree):
+    """Changes to upstream's sources that only the package needs, not the CMake
+    run that precedes it; applied to the assembled tree."""
+    # OpenSSL is a dependency of the package, which mcpp compiles and links: it is
+    # not a library file named libssl.lib that the linker could be asked to find.
+    replace_once(os.path.join(tree, "cdk/foundation/connection_openssl.cc"),
+                 """  #if defined(WITH_SSL)
+    #if OPENSSL_VERSION_NUMBER < 0x10100000L
+      #pragma comment(lib,"ssleay32")
+      #pragma comment(lib,"libeay32")
+    #else
+      #pragma comment(lib,"libssl")
+      #pragma comment(lib,"libcrypto")
+    #endif
+  #endif
+""", "")
+
+
 def build_patches(src, windows):
     """Changes that only let upstream's own CMake run here."""
     replace_once(os.path.join(src, "CMakeLists.txt"), "show_config_options()\n",
@@ -422,6 +440,8 @@ https://github.com/mcpplibs/mysql-connector-cpp from
   writes; `config/` its CMake's `config.h` per platform.
 * `src/connector.cppm` is the module `compat.mysql_connector_cpp`.
 * `common/session.cc`: `get_compression_algorithm` is static.
+* `cdk/foundation/connection_openssl.cc`: the `#pragma comment(lib, ...)` lines that
+  name OpenSSL's library files are removed; OpenSSL is a dependency of the package.
 """
 
 
@@ -439,6 +459,7 @@ def cmd_assemble(a):
                                                       "*unittest*", "CMakeLists.txt"))
     for name in ("LICENSE.txt",):
         write(os.path.join(out, name), read(os.path.join(a.src, name)))
+    package_patches(out)
     reference = os.path.join(a.variants, "linux-x86_64")
 
     def variant_file(name, rel):
