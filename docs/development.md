@@ -40,7 +40,8 @@ The workflow generates the archive on the five platforms, then builds a consumer
 the `jdbc` feature and runs it with a real MySQL server: the X DevAPI over TLS and in
 plaintext, documents, JDBC prepared statements, the headers and the module. Linux GCC,
 LLVM and aarch64, a `c++26` consumer, a consumer that also links the index's protobuf,
-macOS arm64 and x86_64, Windows.
+macOS arm64, Windows. macOS x86_64 is
+packaged and not built: mcpp has no release for that host.
 
 The `libmysqlclient` it builds with is the release of
 [mcpplibs/libmysqlclient](https://github.com/mcpplibs/libmysqlclient).
