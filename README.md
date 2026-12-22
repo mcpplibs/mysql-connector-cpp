@@ -4,7 +4,8 @@
 
 MySQL Connector/C++ packaged as a source library for
 [mcpp](https://github.com/mcpp-community/mcpp): mcpp compiles it with your program, on
-Linux, macOS and Windows. No CMake at install time.
+Linux (glibc), macOS (arm64) and Windows. No CMake at install time. On Linux aarch64
+mcpp's default GCC targets musl, so build there with LLVM (`mcpp build --toolchain llvm@23.1.3`).
 
 ## Use it
 

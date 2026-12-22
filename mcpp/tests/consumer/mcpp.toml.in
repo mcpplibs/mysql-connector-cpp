@@ -1,0 +1,9 @@
+[package]
+name    = "consumer"
+version = "0.1.0"
+
+[dependencies]
+compat.mysql-connector-cpp = { path = "@ASSET@", features = ["jdbc"] }
+# The client the `jdbc` feature depends on, from its release: the root's
+# declaration wins over the version the connector states.
+wellwei.libmysqlclient = { path = "@CLIENT@" }
